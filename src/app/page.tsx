@@ -1,6 +1,7 @@
 import { Nav } from "@/components/nav";
 import { Hero } from "@/components/sections/hero";
 import { WhatIBuild } from "@/components/sections/what-i-build";
+import { Work } from "@/components/sections/work";
 import { CaseScheduling } from "@/components/sections/case-scheduling";
 import { CaseIncident } from "@/components/sections/case-incident";
 import { CaseChannelDynamics } from "@/components/sections/case-channel-dynamics";
@@ -18,6 +19,7 @@ export default function Home() {
       <main>
         <Hero />
         <WhatIBuild />
+        <Work />
         <CaseScheduling />
         <CaseIncident />
         <CaseChannelDynamics />
