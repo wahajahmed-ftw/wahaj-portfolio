@@ -310,6 +310,12 @@ kbd {
     animation: rise-in 0.75s cubic-bezier(0.19, 1, 0.22, 1) forwards;
     animation-delay: var(--rise-d, 0s);
   }
+  /* The animation makes each row a stacking context, so lift the one with an
+     open contact panel over the rows below it. Stays under the nav (z-40). */
+  &:has([role="dialog"]) {
+    position: relative;
+    z-index: 10;
+  }
 }
 @keyframes rise-in {
   from {
