@@ -111,7 +111,7 @@ Full-stack Software Engineer with \textbf{nearly 3 years of experience building 
   \begin{points}
     \point{Built most of a \textbf{multi-agent pipeline on the Strands Agents SDK} that checks expert interview transcripts for inside information, and for details that could identify the expert, before clients read them.}
     \point{Wrote a \textbf{research agent} that searches the web and SEC filings. It marks a claim as public only when it has a \textbf{quote verified against the saved source} and dated before the call.}
-    \point{Ran the pipeline on a \textbf{pg-boss worker} separate from the web app. Each stage saves its work under a \textbf{hash of its inputs}, so a retry reuses finished model calls, and every run has a \textbf{spend cap}.}
+    \point{Ran the pipeline on a \textbf{pg-boss worker} separate from the web app. Each stage saves its work with \textbf{hashes of its inputs}, so a retry reuses finished model calls, and every run has a \textbf{spend cap}.}
     \point{Added two \textbf{red-team agents} that read the redacted copy as a client would. One tries to name the expert's employer and the other looks for anything still not public. Their \textbf{evals} plant leaks in invented calls and check what gets caught.}
     \point{Built the \textbf{Next.js review screen} where a person makes the final call on each suggestion, with access enforced by \textbf{Postgres row-level security} and the main flows covered by \textbf{Playwright} tests.}
   \end{points}
