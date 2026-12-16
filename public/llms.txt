@@ -171,9 +171,11 @@ design through deployment.
 
 Languages: TypeScript, JavaScript, Python, Java, SQL
 Frontend: Next.js, React, TanStack Query, Tailwind, shadcn/ui, Storybook
-Backend: Node.js, Express, GraphQL, Spring Boot, Flask, Django, REST, microservices, MCP, Claude API
+Backend: Node.js, Express, GraphQL, Spring Boot, Flask, Django, REST, microservices, Zod, pg-boss
+AI: Claude API, MCP, Vercel AI SDK, Strands Agents, evals
 Data: PostgreSQL, Supabase, MongoDB, MySQL, DynamoDB, Prisma, Mongoose
-Infra: AWS (Lambda, SQS, S3), Trigger.dev, Jenkins, SonarQube, Vercel, Render
+Infra: AWS (Lambda, SQS, S3), Trigger.dev, Docker, GitHub Actions, Cloudflare Tunnel, Jenkins, SonarQube, Vercel, Render
+Testing: Playwright, Jest
 Auth: JWT, Clerk
 
 ## Availability
