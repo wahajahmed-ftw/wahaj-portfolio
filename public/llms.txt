@@ -39,6 +39,52 @@ deploys on Vercel.
 
 ## Selected work
 
+### Live sites
+
+Hawthorne Foundation (https://www.hawthorne-foundation.org/): a youth mental
+health foundation in Steamboat Springs, Colorado. Designed and built the whole
+site, including the dial that walks visitors through nine personality patterns.
+
+Channel Dynamics (https://www.channel-dynamics.com/): a research firm that
+works with institutional investors. Designed and built the site, and did the
+SEO and performance work.
+
+TNE expert application (https://portal.thenetworkeffect.io/sign-up): how
+industry experts join The Network Effect. We turned eight old sign-up links
+into one application. It can be saved and finished later, and the training and
+agreement are built in.
+
+Volmatica (https://volmatica.com/): the software studio I worked at before
+Channel Dynamics. A team built this site, and I helped develop it.
+
+### Apps behind a login
+
+Compliance tool (Next.js, PostgreSQL, AI agents): reads interview transcripts
+before clients see them and flags anything that could be inside information or
+give away who the expert is. A person makes the final call on each line. It
+also turns a call into a short write-up, sorted by KPI, as a Word file. I built
+most of the tool.
+
+Research inside Claude: the MCP server that lets clients search and read their
+reports from inside Claude, with OAuth sign-in, per-client access, rate limits,
+and a page for seeing how it gets used.
+
+Portal analytics: which clients read which reports, month by month. I built a
+lot of this: the MCP usage page, the filters, much faster tabs, and the rules
+for what counts as a read. It also sends leadership a weekly email, with the
+summaries written by AI.
+
+Access Manager (CAS): one sign-in for the company's internal apps, and one
+place to decide who can do what. I helped design the architecture. Apps sit
+behind a Cloudflare gateway and connect through tunnels, so their servers have
+no public ports open. Every request carries a signed pass that expires after
+five minutes.
+
+Khans CMS: the CMS behind a restaurant and catering site. Whole pages are put
+together from eight kinds of section, each page with its own SEO settings and a
+live preview. Homepage slides have their own editor for text, buttons,
+position, overlay and timing.
+
 ### Scheduling at scale
 React, Node.js, GraphQL, AWS Lambda, SQS, S3, DynamoDB.
 
@@ -71,23 +117,25 @@ thirty were paid manually, verified against the sheet, and the provisioning
 was raised. The prevention that stayed: errors captured where they happen and
 logs that mean something.
 
-### AI in production for institutional investors
-Next.js, Supabase, Trigger.dev, Claude Haiku, MCP.
+### Catching the line that shouldn't go out
+Next.js, PostgreSQL, TypeScript, AI agents.
 
-Client work for Channel Dynamics, a market-intelligence platform for
-institutional investors: the public site, the portal's analytics filtering,
-and the observability wiring.
+A compliance review tool for transcripts of interviews with industry experts,
+which clients read. Nearly all of a transcript is fine to share. The problem is
+the one sentence that turns out to be inside information, or says just enough
+to work out who the expert is, and it has to be caught before the transcript
+goes out.
 
-A weekly Trigger.dev job fans out into parallel tasks and compiles leadership
-metrics into charts with one-line AI summaries, written by Claude Haiku on
-purpose: one-liners do not need a frontier model. About a dozen leadership
-inboxes, weekly.
+A quick first pass reads every line and flags the risky ones. A research agent
+then tries to show that each claim was already public, using web search, SEC
+filings and the company's own documents. It has to find a dated quote from
+before the call, and if it can't, the line stays flagged. Two more agents read
+the cleaned-up copy the way a client would: one tries to name the expert's
+employer, the other looks for anything that still isn't public. What they find
+can only make the review stricter, because they have no way to clear a line.
 
-A production MCP server, just launched, puts the published research inside
-the customer's own Claude: seven tools to list, fetch, and semantically
-search reports. Entitlements are the hard part: a company-level flag,
-sector-level report entitlement, and per-user checks, with OAuth tied to the
-customer's real account.
+A person has the last word. The reviewer accepts, changes or rejects each
+suggestion, and nothing leaves until they approve the copy.
 
 ### Cutting first render in half
 React, TanStack Query, code splitting.
@@ -123,9 +171,11 @@ design through deployment.
 
 Languages: TypeScript, JavaScript, Python, Java, SQL
 Frontend: Next.js, React, TanStack Query, Tailwind, shadcn/ui, Storybook
-Backend: Node.js, Express, GraphQL, Spring Boot, Flask, Django, REST, microservices, MCP, Claude API
+Backend: Node.js, Express, GraphQL, Spring Boot, Flask, Django, REST, microservices, Zod, pg-boss
+AI: Claude API, MCP, Vercel AI SDK, Strands Agents, evals
 Data: PostgreSQL, Supabase, MongoDB, MySQL, DynamoDB, Prisma, Mongoose
-Infra: AWS (Lambda, SQS, S3), Trigger.dev, Jenkins, SonarQube, Vercel, Render
+Infra: AWS (Lambda, SQS, S3), Trigger.dev, Docker, GitHub Actions, Cloudflare Tunnel, Jenkins, SonarQube, Vercel, Render
+Testing: Playwright, Jest
 Auth: JWT, Clerk
 
 ## Availability

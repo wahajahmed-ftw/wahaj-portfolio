@@ -8,7 +8,7 @@ function Figure() {
       <figure className="desk-blue rounded-edge border-2 border-ink bg-white p-4 sm:p-5">
         <PipelineIso mode="sched" />
       </figure>
-      <span className="stamp scene-stamp absolute -bottom-4 right-6">
+      <span className="stamp scene-stamp absolute -bottom-4 right-7 sm:right-6">
         errors down 90%
       </span>
     </div>
@@ -18,7 +18,7 @@ function Figure() {
 export function CaseScheduling() {
   return (
     <section className="border-t border-line py-section">
-      <div id="work" className="shell scroll-mt-24">
+      <div id="scheduling" className="shell scroll-mt-24">
         <div>
           <ScrollSteps
             sceneClass="scene-sched"

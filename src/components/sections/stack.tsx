@@ -1,14 +1,20 @@
 import type { SimpleIcon } from "simple-icons";
 import {
   siChakraui,
+  siClaude,
   siClerk,
+  siCloudflare,
   siDjango,
+  siDocker,
   siExpress,
   siFlask,
+  siGithubactions,
   siGraphql,
   siJavascript,
   siJenkins,
+  siJest,
   siJsonwebtokens,
+  siModelcontextprotocol,
   siMongodb,
   siMongoose,
   siMysql,
@@ -29,6 +35,7 @@ import {
   siTailwindcss,
   siTypescript,
   siVercel,
+  siZod,
 } from "simple-icons";
 import { Reveal } from "@/components/reveal";
 
@@ -68,8 +75,18 @@ const layers: { layer: string; items: Item[] }[] = [
       { name: "Django", icon: siDjango },
       { name: "REST" },
       { name: "Microservices" },
-      { name: "MCP" },
-      { name: "Claude API" },
+      { name: "Zod", icon: siZod },
+      { name: "pg-boss" },
+    ],
+  },
+  {
+    layer: "AI",
+    items: [
+      { name: "Claude API", icon: siClaude },
+      { name: "MCP", icon: siModelcontextprotocol },
+      { name: "Vercel AI SDK", icon: siVercel },
+      { name: "Strands Agents" },
+      { name: "Evals" },
     ],
   },
   {
@@ -91,10 +108,20 @@ const layers: { layer: string; items: Item[] }[] = [
       { name: "SQS" },
       { name: "S3" },
       { name: "Trigger.dev" },
+      { name: "Docker", icon: siDocker },
+      { name: "GitHub Actions", icon: siGithubactions },
+      { name: "Cloudflare Tunnel", icon: siCloudflare },
       { name: "Jenkins", icon: siJenkins },
       { name: "SonarQube", icon: siSonarqubeserver },
       { name: "Vercel", icon: siVercel },
       { name: "Render", icon: siRender },
+    ],
+  },
+  {
+    layer: "Testing",
+    items: [
+      { name: "Playwright" },
+      { name: "Jest", icon: siJest },
     ],
   },
   {

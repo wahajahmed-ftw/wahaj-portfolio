@@ -44,6 +44,7 @@ export function ContactButton({
   const [status, setStatus] = useState<"idle" | "copied" | "manual">("idle");
   const wrapRef = useRef<HTMLSpanElement>(null);
   const triggerRef = useRef<HTMLAnchorElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
   const firstRef = useRef<HTMLButtonElement>(null);
   const addrRef = useRef<HTMLSpanElement>(null);
 
@@ -61,6 +62,14 @@ export function ContactButton({
     const onPointer = (e: PointerEvent) => {
       if (!wrapRef.current?.contains(e.target as Node)) setOpen(false);
     };
+
+    // On a phone the panel can be wider than the room right of the button, so
+    // slide it back on screen before focus scrolls to it.
+    const panel = panelRef.current;
+    if (panel) {
+      const overflow = panel.getBoundingClientRect().right + 16 - document.documentElement.clientWidth;
+      if (overflow > 0) panel.style.translate = `${-overflow}px 0`;
+    }
 
     firstRef.current?.focus();
     window.addEventListener("focus", onFocus);
@@ -111,6 +120,7 @@ export function ContactButton({
 
       {open && (
         <div
+          ref={panelRef}
           role="dialog"
           aria-label={`Ways to email ${site.name}`}
           className={`absolute top-full z-50 mt-2.5 w-[17.5rem] rounded-edge border-2 border-ink bg-paper p-3.5 text-left shadow-[6px_6px_0_var(--color-bluesoft)] ${
