@@ -4,7 +4,7 @@ import { WhatIBuild } from "@/components/sections/what-i-build";
 import { Work } from "@/components/sections/work";
 import { CaseScheduling } from "@/components/sections/case-scheduling";
 import { CaseIncident } from "@/components/sections/case-incident";
-import { CaseChannelDynamics } from "@/components/sections/case-channel-dynamics";
+import { CaseCompliance } from "@/components/sections/case-compliance";
 import { QuickFiles } from "@/components/sections/quick-files";
 import { CaseSite } from "@/components/sections/case-site";
 import { HowIWork } from "@/components/sections/how-i-work";
@@ -22,7 +22,7 @@ export default function Home() {
         <Work />
         <CaseScheduling />
         <CaseIncident />
-        <CaseChannelDynamics />
+        <CaseCompliance />
         <QuickFiles />
         <CaseSite />
         <HowIWork />
