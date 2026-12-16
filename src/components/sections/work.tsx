@@ -21,6 +21,12 @@ type FrameProps = Shot & {
 };
 
 /**
+ * The dark half's screenshots are small and arrive together, so fetch them in
+ * the background on page load instead of popping in on scroll.
+ */
+const background = { loading: "eager", fetchPriority: "low" } as const;
+
+/**
  * A screenshot in a browser window. The chrome sizes itself to its own width
  * through a container query, so the same frame works as a hero and a thumbnail.
  */
@@ -46,7 +52,12 @@ function Frame({ label, login, madeUpData, className, alt, ...shot }: FrameProps
           </span>
           {madeUpData && <span className="shrink-0">made-up data</span>}
         </div>
-        <Image {...shot} alt={alt} className={`w-full object-cover ${className ?? ""}`} />
+        <Image
+          {...shot}
+          {...(login && background)}
+          alt={alt}
+          className={`w-full object-cover ${className ?? ""}`}
+        />
       </div>
     </div>
   );
@@ -57,6 +68,7 @@ function CloseUp({ className, alt, ...shot }: Shot) {
   return (
     <Image
       {...shot}
+      {...background}
       alt={alt}
       className={`rounded-edge border-2 border-ink bg-white shadow-[6px_6px_0] shadow-red ${className ?? ""}`}
     />
