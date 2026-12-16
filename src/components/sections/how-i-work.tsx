@@ -4,7 +4,7 @@ const practices = [
   {
     lead: "Services behind explicit contracts.",
     body: "Microservices only earn their operational cost if the boundaries are real. I settle the contract first and the implementation second, so a change on one side cannot quietly break the other.",
-    proof: { href: "#work", label: "see: case file 01" },
+    proof: { href: "#scheduling", label: "see: case file 01" },
   },
   {
     lead: "One response shape, one middleware path.",

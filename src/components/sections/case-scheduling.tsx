@@ -18,7 +18,7 @@ function Figure() {
 export function CaseScheduling() {
   return (
     <section className="border-t border-line py-section">
-      <div id="work" className="shell scroll-mt-24">
+      <div id="scheduling" className="shell scroll-mt-24">
         <div>
           <ScrollSteps
             sceneClass="scene-sched"
