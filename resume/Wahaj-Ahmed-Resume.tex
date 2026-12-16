@@ -1,0 +1,121 @@
+% Build the copy for the website, without a phone number:
+%   pdflatex Wahaj-Ahmed-Resume.tex
+% Build the copy for applications. This repo is public, so keep the number out of this file:
+%   pdflatex -jobname=Wahaj_CV_SE '\def\phone{+92-...}\input{Wahaj-Ahmed-Resume.tex}'
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage[margin=0.5in]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{tabularx}
+\input{glyphtounicode}
+\pdfgentounicode=1
+
+\hypersetup{pdftitle={Wahaj Ahmed, Resume}, pdfauthor={Wahaj Ahmed}}
+\pagestyle{empty}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+\setlength{\footskip}{5pt}
+
+\titleformat{\section}{\vspace{-4pt}\scshape\raggedright\large}{}{0em}{}[\titlerule \vspace{-5pt}]
+
+\newcommand{\entry}[4]{%
+  \vspace{-2pt}\item
+  \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+    \textbf{#1} & {\small #2} \\
+    \textit{#3} & \textit{#4} \\
+  \end{tabular*}\vspace{-7pt}}
+\newcommand{\project}[2]{\item {\small\textbf{#1} $|$ \emph{#2}}\vspace{-7pt}}
+\newcommand{\point}[1]{\item\small{#1\vspace{-2pt}}}
+\newenvironment{entries}{\begin{itemize}[leftmargin=0.15in, label={}]}{\end{itemize}}
+\newenvironment{points}{\begin{itemize}[label=$\vcenter{\hbox{\tiny$\bullet$}}$]}{\end{itemize}\vspace{-5pt}}
+\newcommand{\link}[2]{\href{#1}{\underline{#2}}}
+
+\begin{document}
+
+\begin{center}
+  \textbf{\Huge Wahaj Ahmed} \\ \vspace{1pt}
+  \small
+  \ifdefined\phone (\,\phone\,) $|$ \fi
+  \link{mailto:wahajahmed55@live.com}{wahajahmed55@live.com} $|$
+  \link{https://www.wahajahmed.dev}{wahajahmed.dev} $|$
+  \link{https://www.linkedin.com/in/wahajahmed-ftw/}{LinkedIn} $|$
+  \link{https://github.com/wahajahmed-ftw}{Github}
+\end{center}
+
+\section{Summary}
+Full-stack Software Engineer with \textbf{2+ years of experience building and scaling production web applications}. Specialized in developing \textbf{high-performance React and Next.js frontends} \& \textbf{Node.js and GraphQL backend services} within modern microservice architectures. Experienced in delivering \textbf{secure, scalable, and maintainable systems} that support \textbf{100K+ users}, with a strong focus on performance optimization, clean architecture, \& production reliability.
+
+\section{Technical Skills}
+{\small
+\textbf{Languages:} JavaScript, TypeScript, Python, Java, SQL, HTML, CSS \\
+\textbf{Frontend:} Next.js, React, React Query, React Router, React Native, Tailwind CSS, Material UI (MUI), Chakra UI, React Bootstrap, shadcn/ui, Magic UI, Storybook \\
+\textbf{Backend:} Node.js, Express.js, Spring Boot, Flask, Django, GraphQL, RESTful APIs, Microservices Architecture \\
+\textbf{Databases:} PostgreSQL (Supabase), MongoDB, MySQL, DynamoDB, Aggregation Pipelines \\
+\textbf{Authentication \& Security:} JSON Web Tokens (JWT), Clerk, Bcrypt \\
+\textbf{DevOps \& Cloud:} AWS, Jenkins, SonarQube, Netlify \\
+\textbf{ORM \& Tools:} Prisma, Mongoose, Supabase, WebSockets, Nodemailer \\
+\textbf{Version Control \& Collaboration:} Git, GitHub, Bitbucket, Jira, Confluence \\
+\textbf{Soft Skills:} Agile/Scrum, Strong communication, Problem-solving, Teamwork, Adaptability, Attention to detail\par}
+
+\section{Experience}
+\begin{entries}
+  \entry{Software Engineer}{May 2026 -- Present}{Channel Dynamics}{Islamabad, PAK}
+  \begin{points}
+    \point{Helped ship the \textbf{Syndicate Reports MCP server}: investor clients sign in with \textbf{OAuth} and query the research they are entitled to from their own \textbf{Claude}, with \textbf{semantic search over report embeddings}.}
+    \point{Hardened the client MCPs with \textbf{per-client field-level access tiers}, \textbf{per-user rate limits}, and audit logs of every call, and moved the \textbf{CTO Survey MCP} onto the portal's \textbf{OAuth}.}
+    \point{Built an \textbf{AWS S3 Glacier} archive for MCP activity logs with \textbf{6-year Object Lock retention}, least-privilege \textbf{IAM} (the app can write but never read), and a \textbf{GitHub Actions} workflow for permanent deletion.}
+    \point{Created a \textbf{Node.js} email service on \textbf{Trigger.dev} for weekly leadership reports: jobs fan out in parallel and \textbf{Claude Haiku via the Vercel AI Gateway} writes the account notes and summary.}
+    \point{Shipped full-stack features in two \textbf{Next.js} and \textbf{Supabase} portals, including report-delivery authorization, team-level access controls, \textbf{OAuth client credentials} for service-to-service APIs, and a mobile-responsive layout.}
+    \point{Set up \textbf{Claude Code agents} (PR reviewer, PR shipper, release engineer, UI/UX tester) and automated releases with \textbf{release-please} and \textbf{GitHub Actions}, so merging to main ships to production.}
+    \point{Designed and built \href{https://www.hawthorne-foundation.org}{\textbf{hawthorne-foundation.org}} and redesigned \href{https://www.channel-dynamics.com}{\textbf{channel-dynamics.com}}, including an SEO and performance pass.}
+  \end{points}
+
+  \entry{Software Engineer}{Feb. 2025 -- May 2026}{Volmatica}{Islamabad, PAK}
+  \begin{points}
+    \point{\textbf{Reduced initial page load} time by 40\% (e.g., from 3.5s to 1.8s) and boosted Lighthouse performance scores \textbf{from 65 to 92} by implementing React code-splitting, lazy loading, and optimized rendering strategies.}
+    \point{Accelerated feature development cycles by 30\% and \textbf{reduced frontend code duplication by 20\%} by engineering a scalable UI component library utilizing \textbf{React, Tailwind CSS, Chakra UI, and shadcn/ui.}}
+    \point{Developed and integrated \textbf{microservices} through \textbf{well-defined APIs}, improving \textbf{system modularity} and enabling \textbf{independent deployment and scaling} of services.}
+    \point{Improved \textbf{developer productivity} by standardizing \textbf{API response patterns} and \textbf{reusable middleware}, simplifying \textbf{debugging} and reducing \textbf{development time} for new features.}
+    \point{Owned \textbf{end-to-end delivery of features} from \textbf{design to deployment}, collaborating with \textbf{product and engineering teams} to translate requirements into \textbf{scalable technical solutions}.}
+    \point{Diagnosed and resolved \textbf{production issues} using \textbf{structured logging} and \textbf{monitoring tools}, reducing \textbf{incident resolution time} and improving \textbf{system stability}.}
+    \point{\textbf{Reduced redundant API requests by 40\%} and decreased server load by 20\% by implementing optimized \textbf{TanStack Query caching} and state management strategies, significantly improving overall application responsiveness.}
+    \point{Designed \textbf{scalable API schemas} and \textbf{data access patterns}, improving \textbf{maintainability} and ensuring \textbf{consistent data contracts} between \textbf{frontend and backend services}.}
+  \end{points}
+
+  \entry{Associate Software Engineer}{Feb. 2024 -- Feb. 2025}{Teknotize}{Islamabad, PAK}
+  \begin{points}
+    \point{Promoted from \textbf{Full Stack Intern to Associate Software Engineer within 3 months}, recognizing \textbf{strong delivery}, \textbf{technical ownership}, and ability to \textbf{ship production-ready features}.}
+    \point{Developed \textbf{dynamic client-facing dashboards} and \textbf{admin panels} using \textbf{React}, enabling \textbf{business teams} to manage \textbf{data, users, and operational workflows} efficiently.}
+    \point{Implemented \textbf{secure user authentication} and \textbf{role-based authorization flows} in \textbf{Node.js and Express}, ensuring \textbf{controlled access} to \textbf{sensitive application resources}.}
+    \point{Architected \textbf{reusable backend middleware} and \textbf{service layers} to standardize \textbf{request handling, validation, and error responses} across multiple APIs.}
+    \point{Designed \textbf{RESTful APIs} supporting \textbf{complex data retrieval} with \textbf{pagination, filtering, and sorting}, improving API usability and enabling \textbf{efficient frontend data consumption}.}
+  \end{points}
+\end{entries}
+
+\section{Projects}
+\begin{entries}
+  \project{Enterprise-Level Student Management Platform}{React, Node.js, GraphQL, AWS Lambda, SQS, S3, DynamoDB}
+  \begin{points}
+    \point{Built a full-stack scheduling system for an enterprise tutoring platform, supporting \textbf{100K+ students per district} and reducing scheduling errors by $\sim$90\%.}
+    \point{Designed a scalable \textbf{report export pipeline} using cron jobs, S3, and pre-signed URLs, \textbf{eliminating API Gateway timeouts} for large datasets.}
+    \point{Created an admin dashboard with downloadable schedule summaries, \textbf{improving operational visibility} and reducing manual verification.}
+    \point{Implemented validation and consistency checks to \textbf{prevent conflicting or duplicate} student assignments.}
+  \end{points}
+
+  \project{Compliance Review Tool}{Next.js, TypeScript, PostgreSQL, AI agents}
+  \begin{points}
+    \point{Built most of an internal tool that \textbf{checks expert interviews before clients read them}, flagging possible inside information and details that could identify the expert.}
+    \point{Added a research step that looks for a \textbf{dated public source for each flagged claim}, so reviewers can see if it was already public.}
+    \point{Built the \textbf{review screen} where a person accepts, changes or rejects each suggestion before a redacted copy goes out.}
+  \end{points}
+\end{entries}
+
+\section{Education}
+\begin{entries}
+  \entry{Bahria University}{Islamabad, PAK}{Bachelor of Science in Computer Science}{}
+\end{entries}
+
+\end{document}
