@@ -71,23 +71,25 @@ thirty were paid manually, verified against the sheet, and the provisioning
 was raised. The prevention that stayed: errors captured where they happen and
 logs that mean something.
 
-### AI in production for institutional investors
-Next.js, Supabase, Trigger.dev, Claude Haiku, MCP.
+### Catching the line that shouldn't go out
+Next.js, PostgreSQL, TypeScript, AI agents.
 
-Client work for Channel Dynamics, a market-intelligence platform for
-institutional investors: the public site, the portal's analytics filtering,
-and the observability wiring.
+A compliance review tool for transcripts of interviews with industry experts,
+which clients read. Nearly all of a transcript is fine to share. The problem is
+the one sentence that turns out to be inside information, or says just enough
+to work out who the expert is, and it has to be caught before the transcript
+goes out.
 
-A weekly Trigger.dev job fans out into parallel tasks and compiles leadership
-metrics into charts with one-line AI summaries, written by Claude Haiku on
-purpose: one-liners do not need a frontier model. About a dozen leadership
-inboxes, weekly.
+A quick first pass reads every line and flags the risky ones. A research agent
+then tries to show that each claim was already public, using web search, SEC
+filings and the company's own documents. It has to find a dated quote from
+before the call, and if it can't, the line stays flagged. Two more agents read
+the cleaned-up copy the way a client would: one tries to name the expert's
+employer, the other looks for anything that still isn't public. What they find
+can only make the review stricter, because they have no way to clear a line.
 
-A production MCP server, just launched, puts the published research inside
-the customer's own Claude: seven tools to list, fetch, and semantically
-search reports. Entitlements are the hard part: a company-level flag,
-sector-level report entitlement, and per-user checks, with OAuth tied to the
-customer's real account.
+A person has the last word. The reviewer accepts, changes or rejects each
+suggestion, and nothing leaves until they approve the copy.
 
 ### Cutting first render in half
 React, TanStack Query, code splitting.

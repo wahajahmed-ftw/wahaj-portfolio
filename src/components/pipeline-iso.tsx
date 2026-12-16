@@ -84,7 +84,7 @@ const FACE = {
   right: "#c7d2f5",
 };
 
-function Box({ n }: { n: NodeDef }) {
+export function Box({ n }: { n: NodeDef }) {
   const b = isoBox(n.u, n.v, n.w, n.d, n.h);
   return (
     <g className={`n-${n.id}`}>
@@ -120,7 +120,7 @@ function Labels() {
   );
 }
 
-function Dots({
+export function Dots({
   path,
   count,
   dur,

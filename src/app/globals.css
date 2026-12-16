@@ -960,58 +960,42 @@ kbd {
   rotate: -5deg;
 }
 
-/* Channel Dynamics: push lane -> pull lane -> stamped */
-.scene-cd .cd-e,
-.scene-cd .cd-dots-a,
-.scene-cd .cd-dots-b,
-.scene-cd .cd-bars {
-  opacity: 0.14;
+/* Compliance: one risky line -> bring proof -> red team -> a person decides.
+   cmp-s1 to cmp-s3 name the step that lights a part; once lit it stays lit. */
+.scene-cmp .cmp-n {
+  opacity: 0.26;
   transition: opacity 0.5s ease-out;
 }
-.scene-cd .cd-e {
+.scene-cmp :is(.cmp-e, .cmp-dots) {
+  opacity: 0;
+  transition: opacity 0.5s ease-out;
+}
+.scene-cmp .cmp-e {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
 }
-.scene-cd[data-step="1"] .cd-ea,
-.scene-cd[data-step="2"] .cd-ea,
-.scene-cd[data-step="3"] .cd-ea {
+.scene-cmp:is([data-step="1"], [data-step="2"], [data-step="3"]) .cmp-s1,
+.scene-cmp:is([data-step="2"], [data-step="3"]) .cmp-s2,
+.scene-cmp[data-step="3"] .cmp-s3 {
   opacity: 1;
   stroke-dashoffset: 0;
   transition:
     opacity 0.4s ease-out,
     stroke-dashoffset 1.1s cubic-bezier(0.19, 1, 0.22, 1);
 }
-.scene-cd[data-step="1"] .cd-dots-a,
-.scene-cd[data-step="2"] .cd-dots-a,
-.scene-cd[data-step="3"] .cd-dots-a {
+.scene-cmp .n-redteam polygon {
+  transition: stroke 0.35s ease-out;
+}
+.scene-cmp:is([data-step="2"], [data-step="3"]) .n-redteam polygon {
+  stroke: var(--color-red);
+}
+.scene-cmp[data-step="0"] .t-0,
+.scene-cmp[data-step="1"] .t-1,
+.scene-cmp[data-step="2"] .t-2,
+.scene-cmp[data-step="3"] .t-3 {
   opacity: 1;
 }
-.scene-cd[data-step="1"] .t-fan,
-.scene-cd[data-step="2"] .t-fan {
-  opacity: 1;
-}
-.scene-cd[data-step="1"] .t-inbox,
-.scene-cd[data-step="2"] .t-inbox,
-.scene-cd[data-step="3"] .t-inbox {
-  opacity: 1;
-}
-.scene-cd[data-step="2"] .cd-eb,
-.scene-cd[data-step="3"] .cd-eb {
-  opacity: 1;
-  stroke-dashoffset: 0;
-  transition:
-    opacity 0.4s ease-out,
-    stroke-dashoffset 1.1s cubic-bezier(0.19, 1, 0.22, 1);
-}
-.scene-cd[data-step="2"] :is(.cd-dots-b, .cd-bars),
-.scene-cd[data-step="3"] :is(.cd-dots-b, .cd-bars) {
-  opacity: 1;
-}
-.scene-cd[data-step="2"] .t-ent,
-.scene-cd[data-step="3"] .t-ent {
-  opacity: 1;
-}
-.scene-cd[data-step="3"] .scene-stamp {
+.scene-cmp[data-step="3"] .scene-stamp {
   opacity: 1;
   scale: 1;
   rotate: -5deg;
