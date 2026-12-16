@@ -20,11 +20,11 @@ export function QuickFiles() {
               <p className="font-mono text-small text-blue">case file 04</p>
               <h3 className="mt-2 max-w-[18ch] text-sub">First render, cut in half</h3>
               <div className="mt-5 flex items-end gap-5">
-                <span className="relative font-display text-[clamp(2rem,4vw,2.9rem)] leading-none font-800 tracking-tight text-muted">
+                <span className="relative font-display text-[clamp(2rem,4vw,2.9rem)] leading-none font-extrabold tracking-tight text-muted">
                   3.5s
                   <span className="absolute top-1/2 left-[-4%] h-[4px] w-[108%] rounded-full bg-red" />
                 </span>
-                <span className="font-display text-[clamp(2.6rem,5vw,3.6rem)] leading-none font-800 tracking-tight">
+                <span className="font-display text-[clamp(2.6rem,5vw,3.6rem)] leading-none font-extrabold tracking-tight">
                   1.8s
                 </span>
               </div>
@@ -46,10 +46,10 @@ export function QuickFiles() {
               <p className="font-mono text-small text-blue">case file 05</p>
               <h3 className="mt-2 max-w-[18ch] text-sub">The library that ended copy-paste</h3>
               <div className="mt-5 flex items-end gap-5">
-                <span className="font-display text-[clamp(2rem,4vw,2.9rem)] leading-none font-800 tracking-tight text-muted">
+                <span className="font-display text-[clamp(2rem,4vw,2.9rem)] leading-none font-extrabold tracking-tight text-muted">
                   6 copies
                 </span>
-                <span className="font-display text-[clamp(2.6rem,5vw,3.6rem)] leading-none font-800 tracking-tight">
+                <span className="font-display text-[clamp(2.6rem,5vw,3.6rem)] leading-none font-extrabold tracking-tight">
                   1 source
                 </span>
               </div>

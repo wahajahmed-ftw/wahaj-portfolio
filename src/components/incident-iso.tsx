@@ -189,10 +189,13 @@ export function IncidentIso() {
         <text className="scene-note t-silent" x={dropX - 118} y={dropY + 52} fill="var(--color-red)" fontWeight="700">
           no error capture: failures vanish
         </text>
-        <text className="scene-note t-cause" x={gaugeX - 140} y={gaugeTop - 16} fill="var(--color-red)" fontWeight="700">
-          throttled: provisioned capacity
+        <text className="scene-note t-cause" textAnchor="end" y={gaugeTop - 31} fill="var(--color-red)" fontWeight="700">
+          <tspan x={gaugeX + 70}>throttled:</tspan>
+          <tspan x={gaugeX + 70} dy="14">
+            provisioned capacity
+          </tspan>
         </text>
-        <text className="scene-note t-fix" x={gaugeX - 96} y={gaugeTop + 62} fill="var(--color-blue)">
+        <text className="scene-note t-fix" x={gaugeX - 96} y={gaugeTop + 80} fill="var(--color-blue)">
           provisioning raised
         </text>
       </g>

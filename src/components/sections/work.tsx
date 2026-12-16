@@ -90,7 +90,7 @@ function Caption({ name, body, big, dark, stack, link, className }: CaptionProps
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`${link.text}: ${name}`}
-          className="inline-flex min-h-11 items-center gap-[7px] text-small font-semibold underline decoration-blue decoration-2 underline-offset-4"
+          className="mt-1 inline-flex min-h-11 items-center gap-[7px] text-small font-semibold underline decoration-blue decoration-2 underline-offset-4"
         >
           {link.text}
           <ArrowUpRightIcon aria-hidden size={16} weight="bold" />
@@ -100,7 +100,7 @@ function Caption({ name, body, big, dark, stack, link, className }: CaptionProps
   );
 }
 
-type HeadProps = { kicker: string; title: string; intro: string; dark?: boolean };
+type HeadProps = { kicker: string; title: string; intro: ReactNode; dark?: boolean };
 
 function Head({ kicker, title, intro, dark }: HeadProps) {
   return (
@@ -249,7 +249,14 @@ export function Work() {
             dark
             kicker="behind a login"
             title="The work I can't link to"
-            intro="Most of my work sits behind a login, so here are some screenshots. The ones marked made-up data are real apps with invented people and numbers."
+            intro={
+              <>
+                Most of my work sits behind a login, so here are some
+                screenshots. The ones marked{" "}
+                <span className="whitespace-nowrap">made-up</span> data are real
+                apps with invented people and numbers.
+              </>
+            }
           />
 
           <div className="mt-9 grid gap-x-8 gap-y-13 md:mt-13 md:grid-cols-2 lg:grid-cols-[700fr_348fr] lg:grid-rows-[auto_1fr] lg:gap-x-13 lg:gap-y-8">
@@ -269,7 +276,7 @@ export function Work() {
                     height={1200}
                     alt="Compliance tool: an interview transcript with two risky lines marked"
                     sizes="(min-width: 1024px) 700px, 100vw"
-                    className="aspect-[16/11] object-top md:aspect-[16/10]"
+                    className="aspect-[16/11] object-top sm:aspect-[16/10]"
                   />
                   <CloseUp
                     src="/work/compliance-suggestion.webp"
@@ -287,7 +294,7 @@ export function Work() {
                     height={612}
                     alt="Anecdote ready to download as a Word file"
                     sizes="(min-width: 768px) 380px, 77vw"
-                    className="relative -right-1.5 mt-15 w-[77%] max-w-[380px] justify-self-end md:right-0 md:mt-32 md:w-full"
+                    className="relative -right-1.5 mt-15 sm:mt-20 w-[77%] max-w-[380px] justify-self-end md:right-0 md:mt-32 md:w-full"
                   />
                   <Caption
                     big
@@ -386,7 +393,7 @@ export function Work() {
                     height={636}
                     alt="Khans slide editor with a live preview, text positioning and overlay controls"
                     sizes="(min-width: 1024px) 660px, (min-width: 768px) 100vw, 140vw"
-                    className="aspect-[16/9.4] object-right md:aspect-[1568/636]"
+                    className="aspect-[16/9.4] object-right sm:aspect-[1568/636]"
                   />
                   <CloseUp
                     src="/work/khans-sections.webp"
