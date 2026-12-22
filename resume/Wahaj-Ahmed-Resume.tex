@@ -2,9 +2,12 @@
 %   pdflatex Wahaj-Ahmed-Resume.tex
 % Build the copy for applications. This repo is public, so keep the number out of this file:
 %   pdflatex -jobname=Wahaj_CV_SE '\def\phone{+92-...}\input{Wahaj-Ahmed-Resume.tex}'
+% Needs the XCharter font. On TinyTeX: tlmgr install xcharter fontaxes mweights xstring carlisle
 \documentclass[letterpaper,11pt]{article}
 
 \usepackage[margin=0.5in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{XCharter}
 \usepackage{titlesec}
 \usepackage{enumitem}
 \usepackage[hidelinks]{hyperref}
